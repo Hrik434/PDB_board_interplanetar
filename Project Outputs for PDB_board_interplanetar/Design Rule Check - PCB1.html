@@ -1,0 +1,401 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://E:\Altium software\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">3/25/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">6:41:41 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc" class="file"><acronym title="E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc">E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">6</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">PCB Health Issues:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">10</td></tr>
+</table>
+</td>
+</table><a name="IDRIQYXKHMQ5SAF5B2LAKUSXMSVNTDRFFEDEU2BZ1AHM35VLZBDUI"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHTA0DLTMFUGIBG5Z12XCHBOLFJB0PXKXMKLPG2ENTSS413BM3D5L">Clearance Constraint (Gap=1mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDN1UJ3QI3NWYEC3WT0K3WBI5XWJFQHAIUFDTLRRDUCHQMZDHQXQJ">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3OEIQ0EABIJWEMFDDL4VZMBZZDXYZH44FFNSJRELKYF4JI3ICB5">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI4UZZ1YQIUUZEXS5DQYDZXOMXKK0Y5GZMXY0PWN20MQEG0FY2CXH">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMRFKR44BZ2FJNEGAU2E050KJXMQ4KKAQHU3BKCPUYIOIF5CQWA4J">Width Constraint (Min=1mm) (Max=5mm) (Preferred=1mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4HOBUJTA1X1UP10TQBHVRH1XWCVJQNKJCT3G0POBYSV3P1YPQ2M">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZNGHOEKPDBZAO1OAAT0I1Y0RKI4XOGIUIII0CIC2FDMNLL1OWDBP">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWH252SLYR05PPRM3TVEY3PGVQJG45HPISPZSB4B1ET5PBI1EISAP">Hole Size Constraint (Min=0.025mm) (Max=7.62mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGXCZSDL1AOWVPRBVLXSVCBA3GM2FN5TGEPLMV5G4WPY51DZFCWTE">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDHPGJE1ZEQI4F13RGVNOHKIBYG2XBJZO25HKCTIN1MOHXW14SFFJ">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2ZXXLWVB4GIVONLB2AKJVEEZVGNSJULUTHG2TXFMJRIA14RBKJCL">Silk To Solder Mask (Clearance=0.025mm) (IsPad),(All)</a></td>
+<td class="column2">6</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDERX2J4JJPGPJDFHRGG4QJ5DCEJ0AHXUIQXJ5RTHEYXTVCYAJ2YEK">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID12TEOQFTLVVQDFUNNERLDCO0UNLHRIERQMC2JZL0IZGHIWIR1YCF">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYT1RZJF2H51DDCBQV3DUDSB1DI4ID3CXZS15ESIRKOGTAGI3FB0I">Height Constraint (Min=0mm) (Max=254mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">6</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">PCB Health Issues</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID25APIDVJLPYMEXMTJ11PVGOYIN0BPBFSR2BVUCF4SW21QXXO3YMI">Reference Point Outside the Component Area</a></td>
+<td class="column2">10</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">10</td>
+</tr>
+</table><br><a name="IDS5RSDZCOA3ZJKZP4GQ2B4JY2VME13XF42GRILKEQVLK1BE2VWEWL"><h2>Rule Violations</h2></a><a name="ID2ZXXLWVB4GIVONLB2AKJVEEZVGNSJULUTHG2TXFMJRIA14RBKJCL"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.025mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10174.167mil|Location2.X=10175.833mil|Location1.Y=24854.167mil|Location2.Y=24855.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10174.167mil|Location2.X=10175.833mil|Location1.Y=24854.167mil|Location2.Y=24855.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor1-1(258.445mm,630.301mm) on Multi-Layer And Track (256.921mm,631.317mm)(266.827mm,631.317mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10179.167mil|Location2.X=10180.833mil|Location1.Y=24594.167mil|Location2.Y=24595.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10179.167mil|Location2.X=10180.833mil|Location1.Y=24594.167mil|Location2.Y=24595.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor1-3(258.572mm,625.729mm) on Multi-Layer And Track (256.921mm,624.713mm)(266.827mm,624.713mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6529.167mil|Location2.X=6530.833mil|Location1.Y=24449.167mil|Location2.Y=24450.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6529.167mil|Location2.X=6530.833mil|Location1.Y=24449.167mil|Location2.Y=24450.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor2-1(165.862mm,620.014mm) on Multi-Layer And Track (164.338mm,621.03mm)(174.244mm,621.03mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6534.167mil|Location2.X=6535.833mil|Location1.Y=24189.167mil|Location2.Y=24190.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6534.167mil|Location2.X=6535.833mil|Location1.Y=24189.167mil|Location2.Y=24190.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor2-3(165.989mm,615.442mm) on Multi-Layer And Track (164.338mm,614.426mm)(174.244mm,614.426mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4584.167mil|Location2.X=4585.833mil|Location1.Y=24339.167mil|Location2.Y=24340.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4584.167mil|Location2.X=4585.833mil|Location1.Y=24339.167mil|Location2.Y=24340.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor3-1(116.459mm,617.22mm) on Multi-Layer And Track (114.935mm,618.236mm)(124.841mm,618.236mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.167mil|Location2.X=4590.833mil|Location1.Y=24079.167mil|Location2.Y=24080.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4589.167mil|Location2.X=4590.833mil|Location1.Y=24079.167mil|Location2.Y=24080.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.025mm) Between Pad Transistor3-3(116.586mm,612.648mm) on Multi-Layer And Track (114.935mm,611.632mm)(124.841mm,611.632mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDC1XV5X1QJMWDNB1PE2AVOHHUSCJFXUCABHHPZHMCDU5ZOKGSVF0F"><h2>PCB Health Issues</h2></a><a name="ID25APIDVJLPYMEXMTJ11PVGOYIN0BPBFSR2BVUCF4SW21QXXO3YMI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="health">Reference Point Outside the Component Area</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6115.053mil|Location2.X=6590.394mil|Location1.Y=24630mil|Location2.Y=24849.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6115.053mil|Location2.X=6590.394mil|Location1.Y=24630mil|Location2.Y=24849.99mil|Absolute=True">Reference point outside the component area: Small Component Diode2-1N4007 (164.729mm,622.3mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9500mil|Location2.X=9945mil|Location1.Y=24740.01mil|Location2.Y=24935mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9500mil|Location2.X=9945mil|Location1.Y=24740.01mil|Location2.Y=24935mil|Absolute=True">Reference point outside the component area: Small Component Diode1-1N4007 (249.936mm,627.253mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4285.053mil|Location2.X=4780mil|Location1.Y=24435mil|Location2.Y=24629.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4285.053mil|Location2.X=4780mil|Location1.Y=24435mil|Location2.Y=24629.99mil|Absolute=True">Reference point outside the component area: Small Component Diode3-1N4007 (118.745mm,617.347mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6465.178mil|Location2.X=7584.822mil|Location1.Y=23325.01mil|Location2.Y=23545mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6465.178mil|Location2.X=7584.822mil|Location1.Y=23325.01mil|Location2.Y=23545mil|Absolute=True">Reference point outside the component area: SIP Component Power module for 36-4 pin header (189.23mm,596.773mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7260.186mil|Location2.X=8429.814mil|Location1.Y=23435mil|Location2.Y=23669.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7260.186mil|Location2.X=8429.814mil|Location1.Y=23435mil|Location2.Y=23669.99mil|Absolute=True">Reference point outside the component area: SIP Component Power module for 12V-4 pin header (190.881mm,596.519mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7992.921mil|Location2.X=8724.89mil|Location1.Y=23295.013mil|Location2.Y=23543.13mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7992.921mil|Location2.X=8724.89mil|Location1.Y=23295.013mil|Location2.Y=23543.13mil|Absolute=True">Reference point outside the component area: SIP Component OLED Display-4 pin header (213.688mm,596.725mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8755mil|Location2.X=9200mil|Location1.Y=23830mil|Location2.Y=24039.981mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8755mil|Location2.X=9200mil|Location1.Y=23830mil|Location2.Y=24039.981mil|Absolute=True">Reference point outside the component area: Small Component Diode4-1N4007 (231.013mm,601.98mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4455.1mil|Location2.X=5094.9mil|Location1.Y=23980.01mil|Location2.Y=24345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4455.1mil|Location2.X=5094.9mil|Location1.Y=23980.01mil|Location2.Y=24345mil|Absolute=True">Reference point outside the component area: Small Component Transistor3-BC547 (117.602mm,618.49mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6290.1mil|Location2.X=6929.9mil|Location1.Y=24185mil|Location2.Y=24549.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6290.1mil|Location2.X=6929.9mil|Location1.Y=24185mil|Location2.Y=24549.99mil|Absolute=True">Reference point outside the component area: Small Component Transistor2-BC547 (167.005mm,621.284mm) on Top Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9945.097mil|Location2.X=10564.903mil|Location1.Y=24590mil|Location2.Y=24959.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9945.097mil|Location2.X=10564.903mil|Location1.Y=24590mil|Location2.Y=24959.99mil|Absolute=True">Reference point outside the component area: Small Component Transistor1-BC547 (259.588mm,631.571mm) on Top Layer</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

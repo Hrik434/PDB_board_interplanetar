@@ -1,0 +1,71 @@
+Protel Design System Design Rule Check
+PCB File : E:\ALTIUM24\Projects\PDB_board_interplanetar\PCB1.PcbDoc
+Date     : 3/25/2026
+Time     : 6:41:41 PM
+
+Processing Rule : Clearance Constraint (Gap=1mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=1mm) (Max=5mm) (Preferred=1mm) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=7.62mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0.025mm) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor1-1(258.445mm,630.301mm) on Multi-Layer And Track (256.921mm,631.317mm)(266.827mm,631.317mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor1-3(258.572mm,625.729mm) on Multi-Layer And Track (256.921mm,624.713mm)(266.827mm,624.713mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor2-1(165.862mm,620.014mm) on Multi-Layer And Track (164.338mm,621.03mm)(174.244mm,621.03mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor2-3(165.989mm,615.442mm) on Multi-Layer And Track (164.338mm,614.426mm)(174.244mm,614.426mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor3-1(116.459mm,617.22mm) on Multi-Layer And Track (114.935mm,618.236mm)(124.841mm,618.236mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 0.025mm) Between Pad Transistor3-3(116.586mm,612.648mm) on Multi-Layer And Track (114.935mm,611.632mm)(124.841mm,611.632mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]
+Rule Violations :6
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mm) (Max=254mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+PCB Health Issue Category : Reference Point Outside the Component Area
+   Reference point outside the component area: Small Component Diode2-1N4007 (164.729mm,622.3mm) on Top Layer
+   Reference point outside the component area: Small Component Diode1-1N4007 (249.936mm,627.253mm) on Top Layer
+   Reference point outside the component area: Small Component Diode3-1N4007 (118.745mm,617.347mm) on Top Layer
+   Reference point outside the component area: SIP Component Power module for 36-4 pin header (189.23mm,596.773mm) on Top Layer
+   Reference point outside the component area: SIP Component Power module for 12V-4 pin header (190.881mm,596.519mm) on Top Layer
+   Reference point outside the component area: SIP Component OLED Display-4 pin header (213.688mm,596.725mm) on Top Layer
+   Reference point outside the component area: Small Component Diode4-1N4007 (231.013mm,601.98mm) on Top Layer
+   Reference point outside the component area: Small Component Transistor3-BC547 (117.602mm,618.49mm) on Top Layer
+   Reference point outside the component area: Small Component Transistor2-BC547 (167.005mm,621.284mm) on Top Layer
+   Reference point outside the component area: Small Component Transistor1-BC547 (259.588mm,631.571mm) on Top Layer
+Issues :10
+
+
+Violations Detected : 6
+Waived Violations : 0
+PCB Health Issues : 10
+Time Elapsed        : 00:00:01
